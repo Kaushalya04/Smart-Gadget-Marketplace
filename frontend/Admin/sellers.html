@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sellers | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-logo">
+            <div class="admin-logo-icon">🏪</div>
+            <div>
+                <h2>Smart Gadget</h2>
+                <p>Welcome Admin</p>
+            </div>
+        </div>
+
+        <nav class="admin-menu">
+            <a href="admin-dashboard.html">📊 Dashboard</a>
+            <a href="products.html">📱 Products</a>
+            <a href="customers.html">👥 Customers</a>
+            <a href="sellers.html" class="active">🏪 Sellers</a>
+            <a href="orders.html">🛒 Orders</a>
+            <a href="payments.html">💳 Payments</a>
+            <a href="deliveries.html">🚚 Deliveries</a>
+            <a href="admin-reports.html">📈 Reports</a>
+            <a href="admin-logs.html">🧾 Activity Logs</a>
+            <a href="admin-profile.html">👤 My Profile</a>
+            <a href="../public/login.html" onclick="logout(event)">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-tag">Seller Management</span>
+                <h1>Sellers</h1>
+                <p>View seller records loaded from Oracle Database.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <h4>Admin User</h4>
+                    <p>System Administrator</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="admin-cards">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🏪</div>
+                <h3>Total Sellers</h3>
+                <h2 id="adminTotalSellers">0</h2>
+                <p>All registered sellers</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">✅</div>
+                <h3>Approved Sellers</h3>
+                <h2 id="adminApprovedSellers">0</h2>
+                <p>Active seller accounts</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">⏳</div>
+                <h3>Pending Sellers</h3>
+                <h2 id="adminPendingSellers">0</h2>
+                <p>Need admin review</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">⛔</div>
+                <h3>Inactive Sellers</h3>
+                <h2 id="adminInactiveSellers">0</h2>
+                <p>Blocked or inactive sellers</p>
+            </div>
+
+        </section>
+
+        <!-- Search Filter -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Find Sellers</h3>
+                    <p>Search sellers by shop name, owner, email, city or status.</p>
+                </div>
+                <span>Filter</span>
+            </div>
+
+            <div class="seller-search-box">
+                <input 
+                    type="text" 
+                    id="sellerSearch" 
+                    placeholder="Search by shop, owner, email or city">
+
+                <select id="sellerStatusFilter">
+                    <option value="ALL">All Status</option>
+                    <option value="APPROVED">Approved</option>
+                    <option value="PENDING">Pending</option>
+                    <option value="BLOCKED">Blocked</option>
+                    <option value="INACTIVE">Inactive</option>
+                </select>
+
+                <button class="admin-main-btn" onclick="filterAdminSellers()">
+                    Search
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Seller Table -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Seller List</h3>
+                    <p>All seller records stored in Oracle Database.</p>
+                </div>
+                <span>Oracle Data</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="admin-table" id="adminSellerTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Shop</th>
+                            <th>Owner</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>City</th>
+                            <th>Status</th>
+                            <th>Created Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminSellersTableBody">
+                        <tr>
+                            <td colspan="9">Loading sellers...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/script.js"></script>
+</body>
+</html>

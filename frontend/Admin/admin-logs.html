@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Activity Logs | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-logo">
+            <div class="admin-logo-icon">🧾</div>
+            <div>
+                <h2>Smart Gadget</h2>
+                <p>Welcome Admin</p>
+            </div>
+        </div>
+
+        <nav class="admin-menu">
+            <a href="admin-dashboard.html">📊 Dashboard</a>
+            <a href="products.html">📱 Products</a>
+            <a href="customers.html">👥 Customers</a>
+            <a href="sellers.html">🏪 Sellers</a>
+            <a href="orders.html">🛒 Orders</a>
+            <a href="payments.html">💳 Payments</a>
+            <a href="deliveries.html">🚚 Deliveries</a>
+            <a href="admin-reports.html">📈 Reports</a>
+            <a href="admin-logs.html" class="active">🧾 Activity Logs</a>
+            <a href="admin-profile.html">👤 My Profile</a>
+            <a href="../public/login.html" onclick="logout(event)">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-tag">MongoDB Activity Logs</span>
+                <h1>Activity Logs</h1>
+                <p>View user, order, payment, product and delivery activity logs stored in MongoDB.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <h4>Admin User</h4>
+                    <p>System Administrator</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="admin-cards">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🧾</div>
+                <h3>Total Logs</h3>
+                <h2 id="adminTotalLogs">0</h2>
+                <p>All MongoDB log records</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">👤</div>
+                <h3>User Logs</h3>
+                <h2 id="adminUserLogs">0</h2>
+                <p>Login and registration logs</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🛒</div>
+                <h3>Order / Payment Logs</h3>
+                <h2 id="adminOrderPaymentLogs">0</h2>
+                <p>Checkout and payment logs</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🚚</div>
+                <h3>Delivery Logs</h3>
+                <h2 id="adminDeliveryLogs">0</h2>
+                <p>Delivery update logs</p>
+            </div>
+
+        </section>
+
+        <!-- Search / Filter -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Find Logs</h3>
+                    <p>Search logs by type, activity, username, role, description or status.</p>
+                </div>
+                <span>Filter</span>
+            </div>
+
+            <div class="customer-search-box">
+                <input 
+                    type="text" 
+                    id="logSearch" 
+                    placeholder="Search logs by activity, username, description or status">
+
+                <select id="logTypeFilter">
+                    <option value="ALL">All Log Types</option>
+                    <option value="USER">User Logs</option>
+                    <option value="ORDER / PAYMENT">Order / Payment Logs</option>
+                    <option value="DELIVERY">Delivery Logs</option>
+                    <option value="PRODUCT">Product Logs</option>
+                </select>
+
+                <button class="admin-main-btn" onclick="filterAdminLogs()">
+                    Search
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Logs Table -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>MongoDB Activity Log Records</h3>
+                    <p>Latest system activity records loaded from MongoDB collections.</p>
+                </div>
+                <span>MongoDB Data</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="admin-table" id="adminLogsTable">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Activity</th>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminLogsTableBody">
+                        <tr>
+                            <td colspan="7">Loading activity logs...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/script.js"></script>
+</body>
+</html>

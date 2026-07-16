@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Deliveries | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-logo">
+            <div class="admin-logo-icon">🚚</div>
+            <div>
+                <h2>Smart Gadget</h2>
+                <p>Welcome Admin</p>
+            </div>
+        </div>
+
+        <nav class="admin-menu">
+            <a href="admin-dashboard.html">📊 Dashboard</a>
+            <a href="products.html">📱 Products</a>
+            <a href="customers.html">👥 Customers</a>
+            <a href="sellers.html">🏪 Sellers</a>
+            <a href="orders.html">🛒 Orders</a>
+            <a href="payments.html">💳 Payments</a>
+            <a href="deliveries.html" class="active">🚚 Deliveries</a>
+            <a href="admin-reports.html">📈 Reports</a>
+            <a href="admin-logs.html">🧾 Activity Logs</a>
+            <a href="admin-profile.html">👤 My Profile</a>
+            <a href="../public/login.html" onclick="logout(event)">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-tag">Delivery Management</span>
+                <h1>Deliveries</h1>
+                <p>Track delivery records loaded from Oracle Database.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <h4>Admin User</h4>
+                    <p>System Administrator</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="admin-cards">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🚚</div>
+                <h3>Total Deliveries</h3>
+                <h2 id="adminTotalDeliveries">0</h2>
+                <p>All delivery records</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">📦</div>
+                <h3>Processing</h3>
+                <h2 id="adminProcessingDeliveries">0</h2>
+                <p>Preparing for delivery</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🛣️</div>
+                <h3>Shipped</h3>
+                <h2 id="adminShippedDeliveries">0</h2>
+                <p>Orders on the way</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">✅</div>
+                <h3>Delivered</h3>
+                <h2 id="adminDeliveredDeliveries">0</h2>
+                <p>Completed deliveries</p>
+            </div>
+
+        </section>
+
+        <!-- Search / Filter -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Find Deliveries</h3>
+                    <p>Search deliveries by delivery ID, order ID, customer, city, address or status.</p>
+                </div>
+                <span>Filter</span>
+            </div>
+
+            <div class="delivery-filter-box">
+                <input 
+                    type="text" 
+                    id="deliverySearch" 
+                    placeholder="Search by order ID, customer, city or address">
+
+                <select id="deliveryStatusFilter">
+                    <option value="ALL">All Status</option>
+                    <option value="PROCESSING">Processing</option>
+                    <option value="SHIPPED">Shipped</option>
+                    <option value="OUT FOR DELIVERY">Out for Delivery</option>
+                    <option value="DELIVERED">Delivered</option>
+                    <option value="CANCELLED">Cancelled</option>
+                    <option value="COMPLETED">Order Completed</option>
+                </select>
+
+                <button class="admin-main-btn delivery-search-btn" onclick="filterAdminDeliveries()">
+                    Search
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Deliveries Table -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Delivery Records</h3>
+                    <p>Delivery details connected to customer orders from Oracle Database.</p>
+                </div>
+                <span>Oracle Data</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="admin-table" id="adminDeliveriesTable">
+                    <thead>
+                        <tr>
+                            <th>Delivery ID</th>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Address</th>
+                            <th>City</th>
+                            <th>Delivery Status</th>
+                            <th>Estimated Date</th>
+                            <th>Order Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminDeliveriesTableBody">
+                        <tr>
+                            <td colspan="8">Loading deliveries...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/script.js"></script>
+</body>
+</html>

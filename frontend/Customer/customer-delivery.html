@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delivery Tracking | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/customer.css">
+</head>
+<body>
+
+<div class="customer-shell">
+
+    <!-- Customer Sidebar -->
+    <aside class="customer-sidebar">
+
+        <div class="customer-logo">
+            <div class="customer-logo-icon">🚚</div>
+            <div>
+                <h2>Smart Gadget</h2>
+                <p>Customer Account</p>
+            </div>
+        </div>
+
+        <nav class="customer-menu">
+            <a href="customer-dashboard.html">🏠 Dashboard</a>
+            <a href="customer-shop.html">🛒 Shop Products</a>
+            <a href="cart.html">🧺 My Cart <span id="cartCount">0</span></a>
+            <a href="customer-orders.html">📦 My Orders</a>
+            <a href="customer-delivery.html" class="active">🚚 Delivery Tracking</a>
+            <a href="customer-profile.html">👤 My Profile</a>
+           <a href="../public/login.html">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="customer-main">
+
+        <!-- Topbar -->
+        <header class="customer-topbar">
+            <div>
+                <span class="customer-tag">Delivery Tracking</span>
+                <h1>Track Your Order</h1>
+                <p>View your delivery progress and estimated delivery details.</p>
+            </div>
+
+            <div class="customer-profile-mini">
+                <div class="customer-avatar">C</div>
+                <div>
+                    <h4>Customer</h4>
+                    <p>Order tracking</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Select Order -->
+        <section class="customer-panel">
+
+            <div class="customer-panel-title">
+                <div>
+                    <h3>Select Order</h3>
+                    <p>Select an order to view delivery progress.</p>
+                </div>
+                <span>Tracking</span>
+            </div>
+
+            <div class="delivery-select-box">
+                <select id="trackingOrderSelect" onchange="changeTrackingOrder()">
+                    <option value="">Select your order</option>
+                </select>
+
+                <a href="customer-orders.html" class="delivery-orders-link">
+                    View My Orders
+                </a>
+            </div>
+
+        </section>
+
+        <!-- Delivery Status Cards -->
+        <section class="delivery-customer-summary-grid">
+
+            <div class="delivery-customer-summary-card">
+                <div class="delivery-customer-summary-icon">📦</div>
+                <div>
+                    <h3 id="trackingOrderId">-</h3>
+                    <p>Order ID</p>
+                </div>
+            </div>
+
+            <div class="delivery-customer-summary-card">
+                <div class="delivery-customer-summary-icon">🚚</div>
+                <div>
+                    <h3 id="trackingDeliveryStatus">-</h3>
+                    <p>Delivery Status</p>
+                </div>
+            </div>
+
+            <div class="delivery-customer-summary-card">
+                <div class="delivery-customer-summary-icon">💳</div>
+                <div>
+                    <h3 id="trackingPaymentStatus">-</h3>
+                    <p>Payment Status</p>
+                </div>
+            </div>
+
+            <div class="delivery-customer-summary-card">
+                <div class="delivery-customer-summary-icon">📍</div>
+                <div>
+                    <h3 id="trackingCity">-</h3>
+                    <p>Delivery City</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Delivery Tracking Details -->
+        <section class="customer-delivery-layout">
+
+            <!-- Timeline -->
+            <div class="customer-panel">
+
+                <div class="customer-panel-title">
+                    <div>
+                        <h3>Delivery Progress</h3>
+                        <p>Current progress of your selected order.</p>
+                    </div>
+                    <span id="trackingStatusBadge">Status</span>
+                </div>
+
+                <div id="customerDeliveryTimeline" class="customer-delivery-timeline">
+                    <!-- Timeline loads from customer.js -->
+                </div>
+
+            </div>
+
+            <!-- Address / Order Info -->
+            <div class="customer-panel delivery-info-panel">
+
+                <div class="customer-panel-title">
+                    <div>
+                        <h3>Delivery Information</h3>
+                        <p>Address and order details.</p>
+                    </div>
+                    <span>Details</span>
+                </div>
+
+                <div id="customerDeliveryInfo" class="customer-delivery-info-box">
+                    <!-- Info loads from customer.js -->
+                </div>
+
+                <button class="delivery-help-btn" onclick="contactDeliverySupport()">
+                    Contact Support
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/script.js"></script>
+<script src="../../js/customer.js"></script>
+</body>
+</html>

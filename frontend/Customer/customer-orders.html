@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Orders | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/customer.css">>
+</head>
+<body>
+
+<div class="customer-shell">
+
+    <!-- Customer Sidebar -->
+    <aside class="customer-sidebar">
+
+        <div class="customer-logo">
+            <div class="customer-logo-icon">📦</div>
+            <div>
+                <h2>Smart Gadget</h2>
+                <p>Customer Account</p>
+            </div>
+        </div>
+
+        <nav class="customer-menu">
+            <a href="customer-dashboard.html">🏠 Dashboard</a>
+            <a href="customer-shop.html">🛒 Shop Products</a>
+            <a href="cart.html">🧺 My Cart <span id="cartCount">0</span></a>
+            <a href="customer-orders.html" class="active">📦 My Orders</a>
+            <a href="customer-delivery.html">🚚 Delivery Tracking</a>
+            <a href="customer-profile.html">👤 My Profile</a>
+            <a href="../public/login.html">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="customer-main">
+
+        <!-- Topbar -->
+        <header class="customer-topbar">
+            <div>
+                <span class="customer-tag">Order History</span>
+                <h1>My Orders</h1>
+                <p>Track your recent purchases and order progress.</p>
+            </div>
+
+            <div class="customer-profile-mini">
+                <div class="customer-avatar">C</div>
+                <div>
+                    <h4>Customer</h4>
+                    <p>Your purchases</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Order Summary Cards -->
+        <section class="customer-order-summary-grid">
+
+            <div class="customer-order-summary-card">
+                <div class="customer-order-summary-icon">📦</div>
+                <div>
+                    <h3 id="totalOrdersCount">0</h3>
+                    <p>Total Orders</p>
+                </div>
+            </div>
+
+            <div class="customer-order-summary-card">
+                <div class="customer-order-summary-icon">✅</div>
+                <div>
+                    <h3 id="confirmedOrdersCount">0</h3>
+                    <p>Confirmed</p>
+                </div>
+            </div>
+
+            <div class="customer-order-summary-card">
+                <div class="customer-order-summary-icon">🚚</div>
+                <div>
+                    <h3 id="deliveryOrdersCount">0</h3>
+                    <p>In Delivery</p>
+                </div>
+            </div>
+
+            <div class="customer-order-summary-card">
+                <div class="customer-order-summary-icon">💳</div>
+                <div>
+                    <h3 id="paidOrdersCount">0</h3>
+                    <p>Paid Orders</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Search / Filter -->
+        <section class="customer-panel">
+
+            <div class="customer-panel-title">
+                <div>
+                    <h3>Find Your Orders</h3>
+                    <p>Search by order ID, product name or order status.</p>
+                </div>
+                <span>Filter</span>
+            </div>
+
+            <div class="customer-order-filter-box">
+                <input 
+                    type="text" 
+                    id="customerOrderSearch" 
+                    placeholder="Search order ID or product"
+                    onkeyup="filterCustomerOrders()">
+
+                <select id="customerOrderStatusFilter" onchange="filterCustomerOrders()">
+                    <option value="ALL">All Status</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+        </section>
+
+        <!-- Orders List -->
+        <section class="customer-panel">
+
+            <div class="customer-panel-title">
+                <div>
+                    <h3>Recent Orders</h3>
+                    <p>Orders you placed through the marketplace.</p>
+                </div>
+                <span id="customerOrderCountText">0 Orders</span>
+            </div>
+
+            <div id="customerOrdersContainer" class="customer-orders-list">
+                <!-- Orders load from customer.js -->
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/script.js"></script>
+<script src="../../js/customer.js"></script>
+</body>
+</html>

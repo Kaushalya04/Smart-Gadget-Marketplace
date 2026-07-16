@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-logo">
+            <div class="admin-logo-icon">📱</div>
+            <div>
+                <h2>Smart Gadget</h2>
+                <p>Welcome Admin</p>
+            </div>
+        </div>
+
+        <nav class="admin-menu">
+            <a href="admin-dashboard.html">📊 Dashboard</a>
+            <a href="products.html" class="active">📱 Products</a>
+            <a href="customers.html">👥 Customers</a>
+            <a href="sellers.html">🏪 Sellers</a>
+            <a href="orders.html">🛒 Orders</a>
+            <a href="payments.html">💳 Payments</a>
+            <a href="deliveries.html">🚚 Deliveries</a>
+            <a href="admin-reports.html">📈 Reports</a>
+            <a href="admin-logs.html">🧾 Activity Logs</a>
+            <a href="admin-profile.html">👤 My Profile</a>
+            <a href="../public/login.html" onclick="logout(event)">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-tag">Product Management</span>
+                <h1>Products</h1>
+                <p>Manage products loaded from Oracle Database.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <h4>Admin User</h4>
+                    <p>System Administrator</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="admin-cards">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">📦</div>
+                <h3>Total Products</h3>
+                <h2 id="adminTotalProducts">0</h2>
+                <p>All product records</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">✅</div>
+                <h3>Active Products</h3>
+                <h2 id="adminActiveProducts">0</h2>
+                <p>Available in marketplace</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">⚠️</div>
+                <h3>Low Stock</h3>
+                <h2 id="adminLowStockProducts">0</h2>
+                <p>Need stock update</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">❌</div>
+                <h3>Out of Stock</h3>
+                <h2 id="adminOutOfStockProducts">0</h2>
+                <p>Currently unavailable</p>
+            </div>
+
+        </section>
+
+        <!-- Search Filter -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Find Products</h3>
+                    <p>Search products by name, category, seller or status.</p>
+                </div>
+                <span>Filter</span>
+            </div>
+
+            <div class="order-filter-box">
+                <input 
+                    type="text" 
+                    id="productSearch" 
+                    placeholder="Search by product name, category or seller">
+
+                <select id="productStatusFilter">
+                    <option value="ALL">All Status</option>
+                    <option value="ACTIVE">Active</option>
+                    <option value="IN STOCK">In Stock</option>
+                    <option value="LOW STOCK">Low Stock</option>
+                    <option value="OUT OF STOCK">Out of Stock</option>
+                </select>
+
+                <button class="admin-main-btn order-search-btn" onclick="filterAdminProducts()">
+                    Search
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Product Table -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Product List</h3>
+                    <p>All product records loaded from Oracle Database.</p>
+                </div>
+                
+            </div>
+
+            <div class="table-responsive">
+                <table class="admin-table" id="adminProductTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Seller</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Created Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminProductsTableBody">
+                        <tr>
+                            <td colspan="10">Loading products...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Dashboard | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/customer.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-logo">
+            <div class="admin-logo-icon">👤</div>
+            <div>
+                <h2>Customer Panel</h2>
+                <p>Smart Gadget</p>
+            </div>
+        </div>
+
+        <nav class="admin-menu">
+            <a href="customer-dashboard.html" class="active">📊 Dashboard</a>
+            <a href="customer-shop.html">🛍️ Shop</a>
+            <a href="cart.html">🛒 Cart</a>
+            <a href="customer-orders.html">📦 My Orders</a>
+            <a href="customer-delivery.html">🚚 Delivery</a>
+            <a href="customer-profile.html">👤 My Profile</a>
+            <a href="../public/login.html" onclick="logout(event)">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-tag">Customer Overview</span>
+                <h1>Customer Dashboard</h1>
+                <p>View your orders, delivery progress and total spending.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">C</div>
+                <div>
+                    <h4 id="customerDashboardName">Customer User</h4>
+                    <p>Marketplace Customer</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Banner -->
+        <section class="dashboard-hero">
+            <div class="dashboard-hero-text">
+                <span class="admin-tag">Smart Gadget Marketplace</span>
+                <h2>Shop Smart Gadgets Easily</h2>
+                <p>
+                    Browse the latest gadgets, place orders, track deliveries and manage
+                    your shopping account from one customer dashboard.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="customer-shop.html" class="admin-main-btn">Shop Now</a>
+                    <a href="customer-orders.html" class="admin-outline-btn">My Orders</a>
+                </div>
+            </div>
+
+            <div class="dashboard-hero-image">
+                <img 
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" 
+                    alt="Customer shopping">
+            </div>
+        </section>
+
+        <!-- Customer Summary Cards -->
+        <section class="admin-cards">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🛒</div>
+                <h3>Total Orders</h3>
+                <h2 id="customerDashboardTotalOrders">0</h2>
+                <p>Your placed orders</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">✅</div>
+                <h3>Confirmed Orders</h3>
+                <h2 id="customerDashboardConfirmedOrders">0</h2>
+                <p>Orders confirmed by system</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🚚</div>
+                <h3>Delivered Orders</h3>
+                <h2 id="customerDashboardDeliveredOrders">0</h2>
+                <p>Successfully delivered orders</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">📦</div>
+                <h3>Pending Deliveries</h3>
+                <h2 id="customerDashboardPendingDeliveries">0</h2>
+                <p>Orders still processing</p>
+            </div>
+
+        </section>
+
+        <!-- Spending Card -->
+        <section class="admin-cards">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">💰</div>
+                <h3>Total Spending</h3>
+                <h2 id="customerDashboardTotalSpending">Rs. 0</h2>
+                <p>Your successful payment total</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🛍️</div>
+                <h3>Shop Products</h3>
+                <h2>Available</h2>
+                <p>Browse and buy latest gadgets</p>
+                <a href="customer-shop.html" class="card-link">Open Shop</a>
+            </div>
+            <div class="admin-card">
+                <div class="admin-card-icon">🛒</div>
+                <h3>Cart</h3>
+                <h2 id="cartCount">0</h2>
+                <p>Items currently in cart</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">👤</div>
+                <h3>Profile</h3>
+                <h2>Active</h2>
+                <p>Manage your account</p>
+            </div>
+
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="admin-grid">
+
+            <div class="admin-panel">
+                <div class="panel-title">
+                    <div>
+                        <h3>Shopping Shortcuts</h3>
+                        <p>Open customer shopping modules quickly.</p>
+                    </div>
+                    <span>Quick Access</span>
+                </div>
+
+                <div class="activity-list">
+
+                    <div class="activity-row">
+                        <div class="activity-icon">🛍️</div>
+                        <div>
+                            <h4>Shop Products</h4>
+                            <p>Browse gadgets and add products to your cart.</p>
+                            <a href="customer-shop.html">Open Shop</a>
+                        </div>
+                    </div>
+
+                    <div class="activity-row">
+                        <div class="activity-icon">🛒</div>
+                        <div>
+                            <h4>My Cart</h4>
+                            <p>Review selected products before checkout.</p>
+                            <a href="cart.html">Open Cart</a>
+                        </div>
+                    </div>
+
+                    <div class="activity-row">
+                        <div class="activity-icon">📦</div>
+                        <div>
+                            <h4>My Orders</h4>
+                            <p>View your order history and order status.</p>
+                            <a href="customer-orders.html">Open Orders</a>
+                        </div>
+                    </div>
+
+                    <div class="activity-row">
+                        <div class="activity-icon">🚚</div>
+                        <div>
+                            <h4>Delivery Tracking</h4>
+                            <p>Track your delivery status and estimated date.</p>
+                            <a href="customer-delivery.html">Open Delivery</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="admin-panel">
+                <div class="panel-title">
+                    <div>
+                        <h3>Customer Benefits</h3>
+                        <p>Smart Gadget Marketplace shopping features.</p>
+                    </div>
+                    <span>Features</span>
+                </div>
+
+                <div class="activity-list">
+
+                    <div class="activity-row">
+                        <div class="activity-icon">✅</div>
+                        <div>
+                            <h4>Easy Checkout</h4>
+                            <p>Place orders using simple checkout steps.</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-row">
+                        <div class="activity-icon">💳</div>
+                        <div>
+                            <h4>Payment Tracking</h4>
+                            <p>Payment status is connected with your orders.</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-row">
+                        <div class="activity-icon">🚚</div>
+                        <div>
+                            <h4>Delivery Updates</h4>
+                            <p>Delivery progress can be viewed from your account.</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-row">
+                        <div class="activity-icon">👤</div>
+                        <div>
+                            <h4>Profile Management</h4>
+                            <p>Update your personal and delivery information.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/script.js"></script>
+<script src="../../js/customer.js"></script>
+</body>
+</html>

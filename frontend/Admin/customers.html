@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customers | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-logo">
+            <div class="admin-logo-icon">👥</div>
+            <div>
+                <h2>Smart Gadget</h2>
+                <p>Welcome Admin</p>
+            </div>
+        </div>
+
+        <nav class="admin-menu">
+            <a href="admin-dashboard.html">📊 Dashboard</a>
+            <a href="products.html">📱 Products</a>
+            <a href="customers.html" class="active">👥 Customers</a>
+            <a href="sellers.html">🏪 Sellers</a>
+            <a href="orders.html">🛒 Orders</a>
+            <a href="payments.html">💳 Payments</a>
+            <a href="deliveries.html">🚚 Deliveries</a>
+            <a href="admin-reports.html">📈 Reports</a>
+            <a href="admin-logs.html">🧾 Activity Logs</a>
+            <a href="admin-profile.html">👤 My Profile</a>
+            <a href="../public/login.html" onclick="logout(event)">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-tag">Customer Management</span>
+                <h1>Customers</h1>
+                <p>View customer records loaded from Oracle Database.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <h4>Admin User</h4>
+                    <p>System Administrator</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="admin-cards">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">👥</div>
+                <h3>Total Customers</h3>
+                <h2 id="adminTotalCustomers">0</h2>
+                <p>All registered customers</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">✅</div>
+                <h3>Active Customers</h3>
+                <h2 id="adminActiveCustomers">0</h2>
+                <p>Currently active accounts</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">⛔</div>
+                <h3>Inactive Customers</h3>
+                <h2 id="adminInactiveCustomers">0</h2>
+                <p>Blocked or inactive accounts</p>
+            </div>
+
+        
+
+        </section>
+
+        <!-- Search Filter -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Find Customers</h3>
+                    <p>Search customers by name, email, phone, city or status.</p>
+                </div>
+                <span>Filter</span>
+            </div>
+
+            <div class="customer-search-box">
+                <input 
+                    type="text" 
+                    id="customerSearch"
+                    placeholder="Search by customer name, email, phone or city">
+
+                <select id="customerStatusFilter">
+                    <option value="ALL">All Status</option>
+                    <option value="ACTIVE">Active</option>
+                    <option value="INACTIVE">Inactive</option>
+                    <option value="BLOCKED">Blocked</option>
+                </select>
+
+                <button class="admin-main-btn" onclick="filterAdminCustomers()">
+                    Search
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Customer Table -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Customer List</h3>
+                    <p>All customer records stored in Oracle Database.</p>
+                </div>
+                <span>Oracle Data</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="admin-table" id="adminCustomerTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>City</th>
+                            <th>Status</th>
+                            <th>Created Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminCustomersTableBody">
+                        <tr>
+                            <td colspan="8">Loading customers...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/script.js"></script>
+</body>
+</html>

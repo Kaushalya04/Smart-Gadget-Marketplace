@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seller Orders | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/seller.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-logo">
+            <div class="admin-logo-icon">🏪</div>
+            <div>
+                <h2>Seller Panel</h2>
+                <p>Smart Gadget</p>
+            </div>
+        </div>
+
+        <nav class="admin-menu">
+            <a href="seller-dashboard.html">📊 Dashboard</a>
+            <a href="seller-products.html">📱 My Products</a>
+            <a href="seller-orders.html" class="active">🛒 Orders</a>
+            <a href="seller-sales.html">💰 Sales</a>
+            <a href="seller-profile.html">👤 My Profile</a>
+            <a href="../public/login.html" onclick="logout(event)">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-tag">Order Management</span>
+                <h1>Seller Orders</h1>
+                <p>View customer orders that include your products.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">S</div>
+                <div>
+                    <h4 id="sellerOrdersName">Seller User</h4>
+                    <p>Marketplace Seller</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="admin-cards">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🛒</div>
+                <h3>Total Orders</h3>
+                <h2 id="sellerOrdersTotal">0</h2>
+                <p>Orders containing your products</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">✅</div>
+                <h3>Confirmed Orders</h3>
+                <h2 id="sellerOrdersConfirmed">0</h2>
+                <p>Confirmed customer orders</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🚚</div>
+                <h3>Processing Deliveries</h3>
+                <h2 id="sellerOrdersProcessing">0</h2>
+                <p>Orders being prepared</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">💰</div>
+                <h3>Total Sales</h3>
+                <h2 id="sellerOrdersSales">Rs. 0</h2>
+                <p>Income from ordered items</p>
+            </div>
+
+        </section>
+
+        <!-- Search / Filter -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Find Orders</h3>
+                    <p>Search by order ID, customer, product, payment status or delivery status.</p>
+                </div>
+                <span>Filter</span>
+            </div>
+
+            <div class="customer-search-box">
+                <input 
+                    type="text" 
+                    id="sellerOrderSearch" 
+                    placeholder="Search by order ID, customer, product or status">
+
+                <select id="sellerOrderStatusFilter">
+                    <option value="ALL">All Status</option>
+                    <option value="CONFIRMED">Confirmed</option>
+                    <option value="COMPLETED">Completed</option>
+                    <option value="CANCELLED">Cancelled</option>
+                    <option value="SUCCESS">Payment Success</option>
+                    <option value="PENDING">Payment Pending</option>
+                    <option value="PROCESSING">Delivery Processing</option>
+                    <option value="DELIVERED">Delivered</option>
+                </select>
+
+                <button class="admin-main-btn" onclick="filterSellerOrders()">
+                    Search
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Orders Table -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Order List</h3>
+                    <p>Your product order records loaded from Oracle Database.</p>
+                </div>
+                <span>Oracle Data</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="admin-table" id="sellerOrdersTable">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Unit Price</th>
+                            <th>Total</th>
+                            <th>Order Status</th>
+                            <th>Payment</th>
+                            <th>Delivery</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="sellerOrdersTableBody">
+                        <tr>
+                            <td colspan="10">Loading seller orders...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/script.js"></script>
+<script src="../../js/seller.js"></script>
+</body>
+</html>

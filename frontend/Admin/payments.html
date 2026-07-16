@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payments | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-logo">
+            <div class="admin-logo-icon">💳</div>
+            <div>
+                <h2>Smart Gadget</h2>
+                <p>Welcome Admin</p>
+            </div>
+        </div>
+
+        <nav class="admin-menu">
+            <a href="admin-dashboard.html">📊 Dashboard</a>
+            <a href="products.html">📱 Products</a>
+            <a href="customers.html">👥 Customers</a>
+            <a href="sellers.html">🏪 Sellers</a>
+            <a href="orders.html">🛒 Orders</a>
+            <a href="payments.html" class="active">💳 Payments</a>
+            <a href="deliveries.html">🚚 Deliveries</a>
+            <a href="admin-reports.html">📈 Reports</a>
+            <a href="admin-logs.html">🧾 Activity Logs</a>
+            <a href="admin-profile.html">👤 My Profile</a>
+            <a href="../public/login.html" onclick="logout(event)">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-tag">Payment Management</span>
+                <h1>Payments</h1>
+                <p>Track real payment records loaded from Oracle Database.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <h4>Admin User</h4>
+                    <p>System Administrator</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="admin-cards">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">💰</div>
+                <h3>Total Revenue</h3>
+                <h2 id="adminTotalRevenue">Rs. 0</h2>
+                <p>Successful payment revenue</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">💳</div>
+                <h3>Total Payments</h3>
+                <h2 id="adminTotalPayments">0</h2>
+                <p>All payment records</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">✅</div>
+                <h3>Successful Payments</h3>
+                <h2 id="adminSuccessPayments">0</h2>
+                <p>Completed transactions</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">⏳</div>
+                <h3>Pending Payments</h3>
+                <h2 id="adminPendingPayments">0</h2>
+                <p>Waiting for confirmation</p>
+            </div>
+
+        </section>
+
+        <!-- Search / Filter -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Find Payments</h3>
+                    <p>Search payments by payment ID, order ID, customer, method or status.</p>
+                </div>
+                <span>Filter</span>
+            </div>
+
+            <div class="payment-filter-box">
+                <input 
+                    type="text" 
+                    id="paymentSearch" 
+                    placeholder="Search by payment ID, order ID, customer or method">
+
+                <select id="paymentStatusFilter">
+                    <option value="ALL">All Status</option>
+                    <option value="SUCCESS">Success</option>
+                    <option value="PENDING">Pending</option>
+                    <option value="FAILED">Failed</option>
+                    <option value="CONFIRMED">Order Confirmed</option>
+                    <option value="COMPLETED">Order Completed</option>
+                    <option value="CANCELLED">Order Cancelled</option>
+                </select>
+
+                <button class="admin-main-btn payment-search-btn" onclick="filterAdminPayments()">
+                    Search
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Payment Methods -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Payment Methods</h3>
+                    <p>Available payment options for customer purchases.</p>
+                </div>
+                <span>Methods</span>
+            </div>
+
+            <div class="payment-method-grid">
+
+                <div class="payment-method-card">
+                    <div class="payment-method-icon">💳</div>
+                    <h4>Card Payment</h4>
+                    <p>Customers can pay using debit or credit cards.</p>
+                </div>
+
+                <div class="payment-method-card">
+                    <div class="payment-method-icon">🏦</div>
+                    <h4>Bank Transfer</h4>
+                    <p>Customers can complete payment through bank transfer.</p>
+                </div>
+
+                <div class="payment-method-card">
+                    <div class="payment-method-icon">📦</div>
+                    <h4>Cash on Delivery</h4>
+                    <p>Customers can pay when the order is delivered.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Payments Table -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Payment Transactions</h3>
+                    <p>Latest payment records loaded from Oracle Database.</p>
+                </div>
+                <span>Oracle Data</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="admin-table" id="adminPaymentsTable">
+                    <thead>
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Order Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminPaymentsTableBody">
+                        <tr>
+                            <td colspan="8">Loading payments...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/script.js"></script>
+</body>
+</html>

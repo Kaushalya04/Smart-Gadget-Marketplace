@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seller Sales | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/seller.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-logo">
+            <div class="admin-logo-icon">🏪</div>
+            <div>
+                <h2>Seller Panel</h2>
+                <p>Smart Gadget</p>
+            </div>
+        </div>
+
+        <nav class="admin-menu">
+            <a href="seller-dashboard.html">📊 Dashboard</a>
+            <a href="seller-products.html">📱 My Products</a>
+            <a href="seller-orders.html">🛒 Orders</a>
+            <a href="seller-sales.html" class="active">💰 Sales</a>
+            <a href="seller-profile.html">👤 My Profile</a>
+            <a href="../public/login.html" onclick="logout(event)">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-tag">Sales Performance</span>
+                <h1>Seller Sales</h1>
+                <p>View sales performance for your listed products.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">S</div>
+                <div>
+                    <h4 id="sellerSalesName">Seller User</h4>
+                    <p>Marketplace Seller</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="admin-cards">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">💰</div>
+                <h3>Total Sales</h3>
+                <h2 id="sellerSalesTotal">Rs. 0</h2>
+                <p>Total income from your products</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">📦</div>
+                <h3>Units Sold</h3>
+                <h2 id="sellerSalesUnitsSold">0</h2>
+                <p>Total product quantity sold</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🛒</div>
+                <h3>Total Orders</h3>
+                <h2 id="sellerSalesOrders">0</h2>
+                <p>Orders containing your products</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">⭐</div>
+                <h3>Best Product</h3>
+                <h2 id="sellerSalesBestProduct">N/A</h2>
+                <p>Highest sales product</p>
+            </div>
+
+        </section>
+
+        <!-- Search / Filter -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Find Sales Records</h3>
+                    <p>Search sales by product name, category, units sold or sales amount.</p>
+                </div>
+                <span>Filter</span>
+            </div>
+
+            <div class="customer-search-box">
+                <input 
+                    type="text" 
+                    id="sellerSalesSearch" 
+                    placeholder="Search by product name, category, units or amount">
+
+                <select id="sellerSalesFilter">
+                    <option value="ALL">All Products</option>
+                    <option value="SOLD">Sold Products</option>
+                    <option value="NO_SALES">No Sales</option>
+                    <option value="HIGH_SALES">High Sales</option>
+                </select>
+
+                <button class="admin-main-btn" onclick="filterSellerSales()">
+                    Search
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Sales Table -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Product Sales Report</h3>
+                    <p>Sales report for products listed under your seller account.</p>
+                </div>
+                <span>Oracle Data</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="admin-table" id="sellerSalesTable">
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Units Sold</th>
+                            <th>Sales Amount</th>
+                            <th>Performance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="sellerSalesTableBody">
+                        <tr>
+                            <td colspan="6">Loading seller sales...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/script.js"></script>
+<script src="../../js/seller.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-logo">
+            <div class="admin-logo-icon">📈</div>
+            <div>
+                <h2>Smart Gadget</h2>
+                <p>Welcome Admin</p>
+            </div>
+        </div>
+
+        <nav class="admin-menu">
+            <a href="admin-dashboard.html">📊 Dashboard</a>
+            <a href="products.html">📱 Products</a>
+            <a href="customers.html">👥 Customers</a>
+            <a href="sellers.html">🏪 Sellers</a>
+            <a href="orders.html">🛒 Orders</a>
+            <a href="payments.html">💳 Payments</a>
+            <a href="deliveries.html">🚚 Deliveries</a>
+            <a href="admin-reports.html" class="active">📈 Reports</a>
+            <a href="admin-logs.html">🧾 Activity Logs</a>
+            <a href="admin-profile.html">👤 My Profile</a>
+            <a href="../public/login.html" onclick="logout(event)">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-tag">Business Reports</span>
+                <h1>Reports</h1>
+                <p>View sales, orders, payments and delivery reports from Oracle Database.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <h4>Admin User</h4>
+                    <p>System Administrator</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Report Summary Cards -->
+        <section class="admin-cards">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">💰</div>
+                <h3>Total Revenue</h3>
+                <h2 id="reportTotalRevenue">Rs. 0</h2>
+                <p>Successful payment income</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🛒</div>
+                <h3>Total Orders</h3>
+                <h2 id="reportTotalOrders">0</h2>
+                <p>All customer orders</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">💳</div>
+                <h3>Successful Payments</h3>
+                <h2 id="reportSuccessfulPayments">0</h2>
+                <p>Completed transactions</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🚚</div>
+                <h3>Delivered Orders</h3>
+                <h2 id="reportDeliveredOrders">0</h2>
+                <p>Completed deliveries</p>
+            </div>
+
+        </section>
+
+        <!-- Second Summary Cards -->
+        <section class="admin-cards">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">👥</div>
+                <h3>Total Customers</h3>
+                <h2 id="reportTotalCustomers">0</h2>
+                <p>Registered customers</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🏪</div>
+                <h3>Total Sellers</h3>
+                <h2 id="reportTotalSellers">0</h2>
+                <p>Marketplace sellers</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">📱</div>
+                <h3>Total Products</h3>
+                <h2 id="reportTotalProducts">0</h2>
+                <p>Available products</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">⚠️</div>
+                <h3>Low Stock</h3>
+                <h2 id="reportLowStockProducts">0</h2>
+                <p>Products need restocking</p>
+            </div>
+
+        </section>
+
+        <!-- Report Tables -->
+        <section class="admin-grid">
+
+            <!-- Order Status Report -->
+            <div class="admin-panel">
+                <div class="panel-title">
+                    <div>
+                        <h3>Order Status Report</h3>
+                        <p>Order count grouped by order status.</p>
+                    </div>
+                    <span>Orders</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order Status</th>
+                                <th>Total Orders</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportOrderStatusTableBody">
+                            <tr>
+                                <td colspan="2">Loading order report...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Payment Status Report -->
+            <div class="admin-panel">
+                <div class="panel-title">
+                    <div>
+                        <h3>Payment Status Report</h3>
+                        <p>Payment count and amount grouped by status.</p>
+                    </div>
+                    <span>Payments</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Payment Status</th>
+                                <th>Total Payments</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportPaymentStatusTableBody">
+                            <tr>
+                                <td colspan="3">Loading payment report...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="admin-grid">
+
+            <!-- Delivery Status Report -->
+            <div class="admin-panel">
+                <div class="panel-title">
+                    <div>
+                        <h3>Delivery Status Report</h3>
+                        <p>Delivery count grouped by delivery status.</p>
+                    </div>
+                    <span>Deliveries</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Delivery Status</th>
+                                <th>Total Deliveries</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportDeliveryStatusTableBody">
+                            <tr>
+                                <td colspan="2">Loading delivery report...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Top Products Report -->
+            <div class="admin-panel">
+                <div class="panel-title">
+                    <div>
+                        <h3>Top Products Report</h3>
+                        <p>Best-selling products based on order quantity.</p>
+                    </div>
+                    <span>Products</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Units Sold</th>
+                                <th>Sales Amount</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportTopProductsTableBody">
+                            <tr>
+                                <td colspan="3">Loading top products...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/script.js"></script>
+</body>
+</html>

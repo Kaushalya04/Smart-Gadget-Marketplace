@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/customer.css">
+</head>
+<body>
+
+<div class="customer-shell">
+
+    <!-- Customer Sidebar -->
+    <aside class="customer-sidebar">
+
+        <div class="customer-logo">
+            <div class="customer-logo-icon">🧺</div>
+            <div>
+                <h2>Smart Gadget</h2>
+                <p>Customer Account</p>
+            </div>
+        </div>
+
+        <nav class="customer-menu">
+            <a href="customer-dashboard.html">🏠 Dashboard</a>
+            <a href="customer-shop.html">🛒 Shop Products</a>
+            <a href="cart.html" class="active">🧺 My Cart <span id="cartCount">0</span></a>
+            <a href="customer-orders.html">📦 My Orders</a>
+            <a href="customer-delivery.html">🚚 Delivery Tracking</a>
+            <a href="customer-profile.html">👤 My Profile</a>
+           <a href="../public/login.html">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="customer-main">
+
+        <!-- Topbar -->
+        <header class="customer-topbar">
+            <div>
+                <span class="customer-tag">Shopping Cart</span>
+                <h1>My Cart</h1>
+                <p>Check your selected products, update quantity and continue to checkout.</p>
+            </div>
+
+            <div class="customer-profile-mini">
+                <div class="customer-avatar">C</div>
+                <div>
+                    <h4>Customer</h4>
+                    <p>Ready to checkout</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Cart Content -->
+        <section class="cart-layout">
+
+            <!-- Cart Items -->
+            <div class="customer-panel cart-items-panel">
+
+                <div class="customer-panel-title">
+                    <div>
+                        <h3>Cart Items</h3>
+                        <p>Products you added from the shop page.</p>
+                    </div>
+                    <span id="cartItemText">0 Items</span>
+                </div>
+
+                <div id="cartItemsContainer">
+                    <!-- Cart items load from customer.js -->
+                </div>
+
+            </div>
+
+            <!-- Order Summary -->
+            <div class="customer-panel cart-summary-panel">
+
+                <div class="customer-panel-title">
+                    <div>
+                        <h3>Order Summary</h3>
+                        <p>Review total before checkout.</p>
+                    </div>
+                    <span>Summary</span>
+                </div>
+
+                <div class="cart-summary-box">
+
+                    <div class="cart-summary-row">
+                        <span>Subtotal</span>
+                        <strong id="cartSubtotal">Rs. 0</strong>
+                    </div>
+
+                    <div class="cart-summary-row">
+                        <span>Delivery Fee</span>
+                        <strong id="deliveryFee">Rs. 0</strong>
+                    </div>
+
+                    <div class="cart-summary-row">
+                        <span>Discount</span>
+                        <strong id="cartDiscount">Rs. 0</strong>
+                    </div>
+
+                    <div class="cart-summary-row total-row">
+                        <span>Total</span>
+                        <strong id="cartTotal">Rs. 0</strong>
+                    </div>
+
+                </div>
+
+                <button class="checkout-btn" onclick="goToCheckout()">
+                    Proceed to Checkout
+                </button>
+
+                <a href="customer-shop.html" class="continue-shopping-btn">
+                    Continue Shopping
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/script.js"></script>
+<script src="../../js/customer.js"></script>
+</body>
+</html>

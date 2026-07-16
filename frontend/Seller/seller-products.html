@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Products | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/seller.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-logo">
+            <div class="admin-logo-icon">🏪</div>
+            <div>
+                <h2>Seller Panel</h2>
+                <p>Smart Gadget</p>
+            </div>
+        </div>
+
+        <nav class="admin-menu">
+            <a href="seller-dashboard.html">📊 Dashboard</a>
+            <a href="seller-products.html" class="active">📱 My Products</a>
+            <a href="seller-orders.html">🛒 Orders</a>
+            <a href="seller-sales.html">💰 Sales</a>
+            <a href="seller-profile.html">👤 My Profile</a>
+            <a href="../public/login.html" onclick="logout(event)">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-tag">Product Management</span>
+                <h1>My Products</h1>
+                <p>View products listed by your seller account.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">S</div>
+                <div>
+                    <h4 id="sellerProductsName">Seller User</h4>
+                    <p>Marketplace Seller</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="admin-cards">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">📱</div>
+                <h3>Total Products</h3>
+                <h2 id="sellerProductsTotal">0</h2>
+                <p>All products listed by you</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">✅</div>
+                <h3>Active Products</h3>
+                <h2 id="sellerProductsActive">0</h2>
+                <p>Available for customers</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">⚠️</div>
+                <h3>Low Stock</h3>
+                <h2 id="sellerProductsLowStock">0</h2>
+                <p>Stock quantity 5 or below</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">❌</div>
+                <h3>Out of Stock</h3>
+                <h2 id="sellerProductsOutOfStock">0</h2>
+                <p>Products with zero stock</p>
+            </div>
+
+        </section>
+        <!-- Add Product Form -->
+         
+<section class="admin-panel">
+
+    <div class="panel-title">
+        <div>
+            <h3>Add New Product</h3>
+            <p>Add products under your seller account.</p>
+        </div>
+        <span>Seller Action</span>
+    </div>
+
+    <div class="admin-form-grid">
+
+        <div class="form-group">
+            <label>Category</label>
+            <select id="sellerAddProductCategory">
+                <option value="">Select Category</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" id="sellerAddProductName" placeholder="Enter product name">
+        </div>
+                <div class="form-group">
+            <label>Product Image URL</label>
+            <input type="text" id="sellerAddProductImage" placeholder="Paste product image URL">
+        </div>
+
+        <div class="form-group">
+            <label>Price</label>
+            <input type="number" id="sellerAddProductPrice" placeholder="Enter product price">
+        </div>
+
+        <div class="form-group">
+            <label>Stock Quantity</label>
+            <input type="number" id="sellerAddProductStock" placeholder="Enter stock quantity">
+        </div>
+
+        <div class="form-group">
+            <label>Status</label>
+            <select id="sellerAddProductStatus">
+                <option value="ACTIVE">Active</option>
+                <option value="INACTIVE">Inactive</option>
+            </select>
+        </div>
+
+        <div class="form-group full-width">
+            <label>Description</label>
+            <textarea id="sellerAddProductDescription" rows="3" placeholder="Enter product description"></textarea>
+        </div>
+
+    </div>
+
+    <div class="form-actions">
+            <input type="hidden" id="sellerEditProductId">
+    <button class="admin-main-btn" id="sellerAddProductBtn" onclick="addSellerProduct()">
+        Add Product
+    </button>
+
+    <button class="admin-main-btn" id="sellerUpdateProductBtn" onclick="updateSellerProduct()" style="display: none;">
+        Update Product
+    </button>
+
+    <button class="admin-outline-btn" onclick="cancelSellerProductEdit()">
+        Cancel
+    </button>
+</div>
+</section>
+
+        <!-- Search / Filter -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Find Products</h3>
+                    <p>Search your products by product name, category, price, stock or status.</p>
+                </div>
+                <span>Filter</span>
+            </div>
+
+            <div class="customer-search-box">
+                <input 
+                    type="text" 
+                    id="sellerProductSearch" 
+                    placeholder="Search by product name, category, price or stock">
+
+                <select id="sellerProductStatusFilter">
+                    <option value="ALL">All Status</option>
+                    <option value="ACTIVE">Active</option>
+                    <option value="INACTIVE">Inactive</option>
+                    <option value="LOW_STOCK">Low Stock</option>
+                    <option value="OUT_OF_STOCK">Out of Stock</option>
+                </select>
+
+                <button class="admin-main-btn" onclick="filterSellerProducts()">
+                    Search
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Products Table -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Product List</h3>
+                    <p>Your product records loaded from Oracle Database.</p>
+                </div>
+                <span>Oracle Data</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="admin-table" id="sellerProductsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>Image</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Created Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="sellerProductsTableBody">
+                        <tr>
+                            <td colspan="10">Loading products...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/script.js"></script>
+<script src="../../js/seller.js"></script>
+</body>
+</html>

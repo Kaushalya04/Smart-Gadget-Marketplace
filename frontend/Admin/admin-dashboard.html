@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-logo">
+            <div class="admin-logo-icon">📱</div>
+            <div>
+                <h2>Smart Gadget</h2>
+                <p>Welcome Admin</p>
+            </div>
+        </div>
+
+        <nav class="admin-menu">
+            <a href="admin-dashboard.html" class="active">📊 Dashboard</a>
+            <a href="products.html">📱 Products</a>
+            <a href="customers.html">👥 Customers</a>
+            <a href="sellers.html">🏪 Sellers</a>
+            <a href="orders.html">🛒 Orders</a>
+            <a href="payments.html">💳 Payments</a>
+            <a href="deliveries.html">🚚 Deliveries</a>
+            <a href="admin-reports.html">📈 Reports</a>
+            <a href="admin-logs.html">🧾 Activity Logs</a>
+            <a href="admin-profile.html">👤 My Profile</a>
+            <a href="../public/login.html" onclick="logout(event)">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-tag">Marketplace Overview</span>
+                <h1>Admin Dashboard</h1>
+                <p>Monitor products, customers, sellers, orders, payments and deliveries.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <h4>Admin User</h4>
+                    <p>System Administrator</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Banner -->
+        <section class="dashboard-hero">
+            <div class="dashboard-hero-text">
+                <span class="admin-tag">Smart Gadget Marketplace</span>
+                <h2>Manage Your Online Gadget Store Easily</h2>
+                <p>
+                    Use this dashboard to manage marketplace operations, track customer orders,
+                    review payment status and monitor delivery progress in one place.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="products.html" class="admin-main-btn">Manage Products</a>
+                    <a href="orders.html" class="admin-outline-btn">View Orders</a>
+                </div>
+            </div>
+
+            <div class="dashboard-hero-image">
+                <img 
+                    src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=900&q=80" 
+                    alt="Smart Gadget Store">
+            </div>
+        </section>
+
+        <!-- Main Summary Cards -->
+        <section class="admin-cards">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">📱</div>
+                <h3>Total Products</h3>
+                <h2 id="dashboardTotalProducts">0</h2>
+                <p>Available product records</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">👥</div>
+                <h3>Total Customers</h3>
+                <h2 id="dashboardTotalCustomers">0</h2>
+                <p>Registered customers</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🏪</div>
+                <h3>Total Sellers</h3>
+                <h2 id="dashboardTotalSellers">0</h2>
+                <p>Marketplace seller accounts</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🛒</div>
+                <h3>Total Orders</h3>
+                <h2 id="dashboardTotalOrders">0</h2>
+                <p>Customer order records</p>
+            </div>
+
+        </section>
+
+        <!-- Business Summary Cards -->
+        <section class="admin-cards">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">💰</div>
+                <h3>Total Revenue</h3>
+                <h2 id="dashboardTotalRevenue">Rs. 0</h2>
+                <p>Successful payments revenue</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">💳</div>
+                <h3>Successful Payments</h3>
+                <h2 id="dashboardSuccessfulPayments">0</h2>
+                <p>Completed transactions</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🚚</div>
+                <h3>Processing Deliveries</h3>
+                <h2 id="dashboardProcessingDeliveries">0</h2>
+                <p>Orders preparing to deliver</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">⚠️</div>
+                <h3>Low Stock Products</h3>
+                <h2 id="dashboardLowStockProducts">0</h2>
+                <p>Products need restocking</p>
+            </div>
+
+        </section>
+
+        <!-- Quick Management Area -->
+        <section class="admin-grid">
+
+            <!-- Marketplace Management -->
+            <div class="admin-panel">
+                <div class="panel-title">
+                    <div>
+                        <h3>Marketplace Management</h3>
+                        <p>Manage core marketplace records quickly.</p>
+                    </div>
+                    <span>Quick Access</span>
+                </div>
+
+                <div class="activity-list">
+
+                    <div class="activity-row">
+                        <div class="activity-icon">📱</div>
+                        <div>
+                            <h4>Products</h4>
+                            <p>Add, view and manage gadget products.</p>
+                            <a href="products.html">Open Products</a>
+                        </div>
+                    </div>
+
+                    <div class="activity-row">
+                        <div class="activity-icon">👥</div>
+                        <div>
+                            <h4>Customers</h4>
+                            <p>View registered customer details.</p>
+                            <a href="customers.html">Open Customers</a>
+                        </div>
+                    </div>
+
+                    <div class="activity-row">
+                        <div class="activity-icon">🏪</div>
+                        <div>
+                            <h4>Sellers</h4>
+                            <p>Review marketplace seller accounts.</p>
+                            <a href="sellers.html">Open Sellers</a>
+                        </div>
+                    </div>
+
+                    <div class="activity-row">
+                        <div class="activity-icon">🛒</div>
+                        <div>
+                            <h4>Orders</h4>
+                            <p>Track customer orders and order status.</p>
+                            <a href="orders.html">Open Orders</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Operations Management -->
+            <div class="admin-panel">
+                <div class="panel-title">
+                    <div>
+                        <h3>Operations Management</h3>
+                        <p>Track payments, deliveries and admin activities.</p>
+                    </div>
+                    <span>Operations</span>
+                </div>
+
+                <div class="activity-list">
+
+                    <div class="activity-row">
+                        <div class="activity-icon">💳</div>
+                        <div>
+                            <h4>Payments</h4>
+                            <p>Monitor payment transactions and revenue.</p>
+                            <a href="payments.html">Open Payments</a>
+                        </div>
+                    </div>
+
+                    <div class="activity-row">
+                        <div class="activity-icon">🚚</div>
+                        <div>
+                            <h4>Deliveries</h4>
+                            <p>Track delivery status and estimated dates.</p>
+                            <a href="deliveries.html">Open Deliveries</a>
+                        </div>
+                    </div>
+
+                    <div class="activity-row">
+                        <div class="activity-icon">📈</div>
+                        <div>
+                            <h4>Reports</h4>
+                            <p>View business performance and sales reports.</p>
+                            <a href="admin-reports.html">Open Reports</a>
+                        </div>
+                    </div>
+
+                    <div class="activity-row">
+                        <div class="activity-icon">🧾</div>
+                        <div>
+                            <h4>Activity Logs</h4>
+                            <p>Review user activity and system logs.</p>
+                            <a href="admin-logs.html">Open Logs</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/script.js"></script>
+</body>
+</html>

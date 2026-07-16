@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body class="login-body">
+
+   <div class="register-box">
+    <div class="logo-icon">📱</div>
+
+    <h1>Create Account</h1>
+    <p>Register as a customer or seller</p>
+
+    <div class="register-form">
+
+        <input type="text" id="fullName" placeholder="Enter your full name">
+
+        <input type="email" id="email" placeholder="Enter your email address">
+
+        <input type="text" id="registerUsername" placeholder="Create username">
+
+        <div class="password-field">
+            <input type="password" id="registerPassword" placeholder="Create password">
+            <button type="button" class="toggle-password" onclick="togglePassword('registerPassword', this)">
+                Show
+            </button>
+        </div>
+
+        <div class="password-field">
+            <input type="password" id="confirmPassword" placeholder="Confirm password">
+            <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword', this)">
+                Show
+            </button>
+        </div>
+
+        <select id="registerRole">
+            <option value="">Select account type</option>
+            <option value="CUSTOMER">Customer</option>
+            <option value="SELLER">Seller</option>
+        </select>
+
+        <button type="button" onclick="registerUser()">Create Account</button>
+
+    </div>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="login.html">Login here</a>
+    </div>
+
+    <div class="login-link">
+        <a href="index.html">← Back to Home</a>
+    </div>
+</div>
+
+    <script src="../../js/script.js"></script>
+</body>
+</html>

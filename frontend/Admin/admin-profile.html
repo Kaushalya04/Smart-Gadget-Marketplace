@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Profile | Smart Gadget Marketplace</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-logo">
+            <div class="admin-logo-icon">👤</div>
+            <div>
+                <h2>Smart Gadget</h2>
+                <p>Admin Panel</p>
+            </div>
+        </div>
+
+        <nav class="admin-menu">
+            <a href="admin-dashboard.html">📊 Dashboard</a>
+            <a href="products.html">📱 Products</a>
+            <a href="customers.html">👥 Customers</a>
+            <a href="sellers.html">🏪 Sellers</a>
+            <a href="orders.html">🛒 Orders</a>
+            <a href="payments.html">💳 Payments</a>
+            <a href="deliveries.html">🚚 Deliveries</a>
+            <a href="admin-reports.html">📈 Reports</a>
+            <a href="admin-logs.html">🧾 Activity Logs</a>
+            <a href="admin-profile.html" class="active">👤 Admin Profile</a>
+            <a href="../public/login.html">🚪 Logout</a>
+        </nav>
+
+        <div class="admin-sidebar-card">
+            <h4>Admin Account</h4>
+            <p>Manage your profile, security and system administrator details.</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-tag">Account Settings</span>
+                <h1>Admin Profile</h1>
+                <p>Manage administrator profile information and account security.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <h4 id="adminTopName">Admin User</h4>
+                    <p>System Administrator</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="admin-profile-summary-grid">
+
+            <div class="admin-card">
+                <div class="admin-card-icon">👥</div>
+                <h3>Customers</h3>
+                <h2 id="adminProfileCustomers">24</h2>
+                <p>Registered customers</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🏪</div>
+                <h3>Sellers</h3>
+                <h2 id="adminProfileSellers">08</h2>
+                <p>Approved sellers</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🛒</div>
+                <h3>Orders</h3>
+                <h2 id="adminProfileOrders">18</h2>
+                <p>Total customer orders</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-icon">🛡️</div>
+                <h3>Role</h3>
+                <h2>Admin</h2>
+                <p>Full system access</p>
+            </div>
+
+        </section>
+
+        <!-- Profile Layout -->
+        <section class="admin-profile-layout">
+
+            <!-- Admin Display Card -->
+            <div class="admin-panel admin-profile-card-panel">
+
+                <div class="admin-profile-card">
+                    <div class="admin-profile-avatar">A</div>
+                    <h2 id="adminDisplayName">Admin User</h2>
+                    <p id="adminDisplayEmail">admin@smartgadget.com</p>
+                    <span class="admin-profile-badge">System Administrator</span>
+                </div>
+
+                <div class="admin-profile-info-list">
+
+                    <div class="admin-profile-info-row">
+                        <span>Username</span>
+                        <strong id="adminDisplayUsername">admin</strong>
+                    </div>
+
+                    <div class="admin-profile-info-row">
+                        <span>Phone</span>
+                        <strong id="adminDisplayPhone">Not added</strong>
+                    </div>
+
+                    <div class="admin-profile-info-row">
+                        <span>Department</span>
+                        <strong id="adminDisplayDepartment">IT Administration</strong>
+                    </div>
+
+                    <div class="admin-profile-info-row">
+                        <span>Access Level</span>
+                        <strong>Full Access</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Edit Admin Profile -->
+            <div class="admin-panel">
+
+                <div class="panel-title">
+                    <div>
+                        <h3>Edit Admin Profile</h3>
+                        <p>Update administrator personal and contact information.</p>
+                    </div>
+                    <span>Profile</span>
+                </div>
+
+                <div class="admin-profile-form">
+
+                    <div class="admin-form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="adminFullName" placeholder="Enter full name">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label>Email</label>
+                        <input type="email" id="adminEmail" placeholder="Enter email address">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label>Username</label>
+                        <input type="text" id="adminUsername" placeholder="Enter username">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label>Phone Number</label>
+                        <input type="text" id="adminPhone" placeholder="Enter phone number">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label>Department</label>
+                        <select id="adminDepartment">
+                            <option value="IT Administration">IT Administration</option>
+                            <option value="Marketplace Operations">Marketplace Operations</option>
+                            <option value="Customer Support">Customer Support</option>
+                            <option value="Finance Management">Finance Management</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label>Admin Role</label>
+                        <select id="adminRole">
+                            <option value="System Administrator">System Administrator</option>
+                            <option value="Marketplace Admin">Marketplace Admin</option>
+                            <option value="Order Manager">Order Manager</option>
+                            <option value="Finance Admin">Finance Admin</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-form-group full-width">
+                        <label>Admin Notes</label>
+                        <textarea id="adminNotes" placeholder="Write short admin notes"></textarea>
+                    </div>
+
+                </div>
+
+                <button class="admin-save-profile-btn" onclick="saveAdminProfile()">
+                    Save Admin Profile
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Password Settings -->
+        <section class="admin-panel">
+
+            <div class="panel-title">
+                <div>
+                    <h3>Password Settings</h3>
+                    <p>Change admin account password for better security.</p>
+                </div>
+                <span>Security</span>
+            </div>
+
+            <div class="admin-password-form">
+
+                <div class="admin-form-group">
+                    <label>Current Password</label>
+                    <input type="password" id="adminCurrentPassword" placeholder="Enter current password">
+                </div>
+
+                <div class="admin-form-group">
+                    <label>New Password</label>
+                    <input type="password" id="adminNewPassword" placeholder="Enter new password">
+                </div>
+
+                <div class="admin-form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="adminConfirmPassword" placeholder="Confirm new password">
+                </div>
+
+                <button class="admin-change-password-btn" onclick="changeAdminPassword()">
+                    Change Password
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/script.js"></script>
+</body>
+</html>
